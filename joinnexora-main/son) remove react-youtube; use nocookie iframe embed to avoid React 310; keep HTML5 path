@@ -1,0 +1,11 @@
+[33mac1b4ef[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Revert "feat(lesson): replace react-youtube with IFrame API; prevent navigation; stable progress polling"
+[33m980a74d[m feat(lesson): replace react-youtube with IFrame API; prevent navigation; stable progress polling
+[33m22ceb65[m fix(lesson): remove Drive iframe due to CSP; robust lesson hydration without state; error fallback for video load
+[33m9b1020e[m fix(lesson): prevent blank screen by guarding videoUrl reads and adding fallback UI
+[33mc7b1058[m feat(lesson): prevent outbound navigation on YouTube embeds via overlay; keep progress tracking and custom controls
+[33m8b21c63[m fix(builder): allow YouTube URLs for lessons
+[33m939605a[m feat(lesson): add YouTube player with reliable progress tracking; use media proxy for Drive; polling fallback
+[33m3d08d83[m feat(player): use media proxy for Google Drive + progress polling
+[33mabcfee5[m feat(lesson): robust progress polling for Google Drive; sections/lessons endpoints; delete course
+[33m4ae1ba4[m chore: trigger Vercel deploy for admin JSON submit
+[33m1bd6435[m feat(admin): send JSON from course form; serverless: add instructors endpoint, add POST /api/courses with robust parsing, widen columns to TEXT, generate UUID for new course; bugfixes for creation flow

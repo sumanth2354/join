@@ -1,0 +1,1013 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 250 100% 99%;
+    --foreground: 220 15% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 25%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 220 15% 25%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 213 27% 84%;
+    --accent-foreground: 220 15% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 14% 96%;
+    --sidebar-foreground: 220 15% 25%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 213 27% 84%;
+    --sidebar-accent-foreground: 220 15% 25%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 15% 25%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 215 28% 17%;
+    --muted-foreground: 217 11% 65%;
+
+    --accent: 215 28% 17%;
+    --accent-foreground: 213 31% 91%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 213 31% 91%;
+
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 224 47% 8%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 215 25% 27%;
+    --sidebar-accent-foreground: 213 31% 91%;
+    --sidebar-border: 215 28% 17%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* ALTERNATIVE ANTI-FLICKERING STRATEGY - MULTI-LAYERED APPROACH */
+  /* This approach uses different techniques that are often more effective than CSS-only solutions */
+  
+  /* STRATEGY 1: FORCE STABLE LAYOUT WITH CSS CONTAINMENT */
+  /* Create a completely isolated rendering context for videos */
+  .video-wrapper {
+    /* Force a new stacking context */
+    position: relative;
+    z-index: 1;
+    
+    /* Force stable layout */
+    display: block;
+    width: 100%;
+    height: 100%;
+    
+    /* Prevent any external influences */
+    isolation: isolate;
+    
+    /* Force hardware acceleration without conflicts */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    
+    /* Prevent any unwanted effects */
+    filter: none;
+    -webkit-filter: none;
+    
+    /* Disable all animations and transitions */
+    animation: none;
+    -webkit-animation: none;
+    transition: none;
+    -webkit-transition: none;
+    
+    /* Force stable rendering */
+    contain: layout style paint;
+    
+    /* Prevent any transform conflicts */
+    transform-style: flat;
+    -webkit-transform-style: flat;
+    
+    /* Prevent any backface issues */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    
+    /* Force stable overflow */
+    overflow: hidden;
+    
+    /* Prevent any pointer event issues */
+    pointer-events: auto;
+    
+    /* Prevent any font rendering issues */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    
+    /* Prevent any user selection issues */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* STRATEGY 2: OPTIMIZED YOUTUBE IFRAME ANTI-FLICKERING */
+  /* Simplified approach that prevents conflicts with YouTube's own rendering */
+  iframe[src*="youtube.com"],
+  iframe[src*="youtu.be"],
+  iframe[src*="youtube-nocookie.com"] {
+    /* Basic positioning */
+    position: relative;
+    z-index: 1;
+    
+    /* Stable layout */
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    
+    /* Minimal hardware acceleration - prevent conflicts */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    
+    /* Prevent layout shifts */
+    contain: layout;
+    
+    /* Stable rendering */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    
+    /* Prevent overflow issues */
+    overflow: hidden;
+    
+    /* Disable problematic effects */
+    filter: none;
+    -webkit-filter: none;
+    
+    /* No animations or transitions */
+    animation: none;
+    -webkit-animation: none;
+    transition: none;
+    -webkit-transition: none;
+  }
+
+  /* YouTube player container anti-flickering */
+  .youtube-player-container {
+    /* Stable container */
+    position: relative;
+    z-index: 1;
+    
+    /* Prevent layout shifts */
+    contain: layout;
+    
+    /* Minimal transforms */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    
+    /* Stable rendering */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    
+    /* No animations */
+    animation: none;
+    -webkit-animation: none;
+    transition: none;
+    -webkit-transition: none;
+  }
+
+  /* STRATEGY 3: ALTERNATIVE VIDEO CONTAINER APPROACH */
+  /* Use a different method that often works better */
+  .video-container {
+    /* Force a completely new rendering layer */
+    position: relative;
+    z-index: 1;
+    
+    /* Force stable layout */
+    display: block;
+    width: 100%;
+    height: 100%;
+    
+    /* Use alternative hardware acceleration method */
+    transform: translate3d(0, 0, 0.1px);
+    -webkit-transform: translate3d(0, 0, 0.1px);
+    
+    /* Force stable rendering context */
+    isolation: isolate;
+    
+    /* Prevent any unwanted effects */
+    filter: none;
+    -webkit-filter: none;
+    
+    /* Disable all animations and transitions */
+    animation: none;
+    -webkit-animation: none;
+    transition: none;
+    -webkit-transition: none;
+    
+    /* Force stable layout */
+    contain: layout style paint;
+    
+    /* Prevent any transform conflicts */
+    transform-style: flat;
+    -webkit-transform-style: flat;
+    
+    /* Prevent any backface issues */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    
+    /* Force stable overflow */
+    overflow: hidden;
+    
+    /* Prevent any pointer event issues */
+    pointer-events: auto;
+    
+    /* Prevent any font rendering issues */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    
+    /* Prevent any user selection issues */
+    -webkit-user-select: none;
+    user-select: none;
+    
+    /* Force repaint to stabilize */
+    will-change: auto;
+  }
+
+  /* STRATEGY 4: ALTERNATIVE HTML5 VIDEO APPROACH */
+  /* Use a different method that often works better */
+  video {
+    /* Force a completely new rendering layer */
+    position: relative;
+    z-index: 1;
+    
+    /* Force stable layout */
+    display: block;
+    width: 100%;
+    height: 100%;
+    
+    /* Use alternative hardware acceleration method */
+    transform: translate3d(0, 0, 0.1px);
+    -webkit-transform: translate3d(0, 0, 0.1px);
+    
+    /* Force stable rendering context */
+    isolation: isolate;
+    
+    /* Prevent any unwanted effects */
+    filter: none;
+    -webkit-filter: none;
+    
+    /* Disable all animations and transitions */
+    animation: none;
+    -webkit-animation: none;
+    transition: none;
+    -webkit-transition: none;
+    
+    /* Force stable layout */
+    contain: layout style paint;
+    
+    /* Prevent any transform conflicts */
+    transform-style: flat;
+    -webkit-transform-style: flat;
+    
+    /* Prevent any backface issues */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    
+    /* Force stable overflow */
+    overflow: hidden;
+    
+    /* Prevent any pointer event issues */
+    pointer-events: auto;
+    
+    /* Prevent any font rendering issues */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    
+      /* Prevent any user selection issues */
+  -webkit-user-select: none;
+  user-select: none;
+  
+  /* Force repaint to stabilize */
+  will-change: auto;
+  
+  /* Optimize for video content */
+  object-fit: contain;
+  object-position: center;
+}
+
+/* FAQ Dialog Animations */
+@keyframes slide-in-from-top-2 {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.slide-in-from-top-2 {
+  animation: slide-in-from-top-2 0.3s ease-out;
+}
+
+  /* STRATEGY 4: SPECIFIC YOUTUBE BUTTON DISABLING */
+  /* Target specific YouTube player buttons that should be disabled */
+  iframe[src*="youtube.com"] .ytp-share-button,
+  iframe[src*="youtube.com"] .ytp-copylink-button,
+  iframe[src*="youtube.com"] .ytp-watch-later-button,
+  iframe[src*="youtube.com"] .ytp-youtube-button,
+  iframe[src*="youtu.be"] .ytp-share-button,
+  iframe[src*="youtu.be"] .ytp-copylink-button,
+  iframe[src*="youtu.be"] .ytp-watch-later-button,
+  iframe[src*="youtu.be"] .ytp-youtube-button {
+    /* Completely disable problematic buttons */
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+  }
+
+  /* Additional button disabling for YouTube player - ONLY for specific buttons */
+  .ytp-share-button,
+  .ytp-copylink-button,
+  .ytp-watch-later-button,
+  .ytp-youtube-button {
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+  }
+
+  /* Target YouTube player controls more broadly - ONLY for specific buttons */
+  .ytp-chrome-controls .ytp-button[aria-label*="Share"],
+  .ytp-chrome-controls .ytp-button[aria-label*="Copy"],
+  .ytp-chrome-controls .ytp-button[aria-label*="YouTube"],
+  .ytp-chrome-controls .ytp-button[aria-label*="Watch on"] {
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+  }
+
+  /* STRATEGY 6: SMART BLOCK SYMBOLS - ONLY OVER CONTROLS */
+  /* Create block symbols that only appear when hovering over bottom-right controls area */
+  
+  .video-container {
+    position: relative;
+  }
+
+  /* Create black block overlays for bottom controls */
+  .video-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30%;
+    height: 7%;
+    background: black;
+    pointer-events: auto;
+    z-index: 10000;
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .video-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40%;
+    height: 7%;
+    background: black;
+    pointer-events: auto;
+    z-index: 10000;
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  /* NEW: Separate blocks for YouTube title and share button */
+  .video-container .title-block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70%;
+    height: 11%;
+    background: transparent;
+    pointer-events: auto;
+    z-index: 10001;
+    cursor: not-allowed;
+  }
+
+  .video-container .share-block {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30%;
+    height: 15%;
+    background: transparent;
+    pointer-events: auto;
+    z-index: 10001;
+    cursor: not-allowed;
+  }
+
+
+
+  /* Fullscreen bottom overlay height is now controlled by hover state */
+
+  /* Show black overlays by default in normal mode to protect from YouTube controls */
+  .video-container::before,
+  .video-container::after,
+  .video-container .title-block,
+  .video-container .share-block {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Keep overlays visible in normal mode - no hover needed */
+
+  /* Auto-hide overlays in fullscreen after 2-5 seconds (when YouTube controls disappear) */
+  .video-container:fullscreen::before,
+  .video-container:fullscreen .title-block,
+  .video-container:fullscreen .share-block {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  /* Reduce bottom overlay height in fullscreen mode to show progress bar */
+  .video-container:fullscreen::after {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    height: 3% !important;
+  }
+
+  /* Show overlays in fullscreen only on hover (when YouTube controls appear) */
+  .video-container:fullscreen:hover::before,
+  .video-container:fullscreen:hover .title-block,
+  .video-container:fullscreen:hover .share-block {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Show bottom overlay in fullscreen on hover with reduced height */
+  .video-container:fullscreen:hover::after {
+    opacity: 1;
+    pointer-events: auto;
+    height: 4% !important;
+  }
+
+  /* Alternative selectors for different browsers */
+  .video-container:-webkit-full-screen::before,
+  .video-container:-webkit-full-screen .title-block,
+  .video-container:-webkit-full-screen .share-block {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .video-container:-webkit-full-screen::after {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    height: 4% !important;
+  }
+
+  .video-container:-webkit-full-screen:hover::before,
+  .video-container:-webkit-full-screen:hover .title-block,
+  .video-container:-webkit-full-screen:hover .share-block {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .video-container:-webkit-full-screen:hover::after {
+    opacity: 1;
+    pointer-events: auto;
+    height: 4% !important;
+  }
+
+  .video-container:-moz-full-screen::before,
+  .video-container:-moz-full-screen .title-block,
+  .video-container:-moz-full-screen .share-block {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .video-container:-moz-full-screen::after {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    height: 3% !important;
+  }
+
+  .video-container:-moz-full-screen:hover::before,
+  .video-container:-moz-full-screen:hover .title-block,
+  .video-container:-moz-full-screen:hover .share-block {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .video-container:-moz-full-screen:hover::after {
+    opacity: 1;
+    pointer-events: auto;
+    height: 4% !important;
+  }
+
+  .video-container:-ms-fullscreen::before,
+  .video-container:-ms-fullscreen .title-block,
+  .video-container:-ms-fullscreen .share-block {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .video-container:-ms-fullscreen::after {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    height: 3% !important;
+  }
+
+  .video-container:-ms-fullscreen:hover::before,
+  .video-container:-ms-fullscreen:hover .title-block,
+  .video-container:-ms-fullscreen:hover .share-block {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .video-container:-ms-fullscreen:hover::after {
+    opacity: 1;
+    pointer-events: auto;
+    height: 3% !important;
+  }
+
+  /* Remove the old hover trigger area since we want black overlays only on hover */
+
+  /* HIDE YOUTUBE TITLE AND SHARE OVERLAYS */
+  /* Hide YouTube title, share button, and other overlays that appear on top */
+  iframe[src*="youtube.com"] {
+    /* Ensure clean video display without overlays */
+    border: none !important;
+    outline: none !important;
+  }
+
+  /* Hide YouTube title and share overlays with CSS */
+  .ytp-title,
+  .ytp-title-text,
+  .ytp-title-link,
+  .ytp-share-button,
+  .ytp-watch-later-button,
+  .ytp-title-channel,
+  .ytp-chrome-top,
+  .ytp-gradient-top,
+  .ytp-show-cards-title,
+  .ytp-cards-teaser,
+  .ytp-ce-element {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* Alternative approach: Hide the entire top area of YouTube player */
+  .ytp-chrome-top,
+  .ytp-gradient-top {
+    height: 0px !important;
+    overflow: hidden !important;
+    display: none !important;
+  }
+
+  /* HIDE YOUTUBE END SCREEN SUGGESTIONS */
+  /* Hide all end screen elements and suggested videos */
+  .ytp-ce-element,
+  .ytp-ce-video,
+  .ytp-ce-playlist,
+  .ytp-ce-channel,
+  .ytp-ce-website,
+  .ytp-endscreen-element,
+  .ytp-suggestion-set,
+  .ytp-videowall-still,
+  .ytp-show-tiles,
+  .ytp-pause-overlay {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* Hide the entire endscreen area */
+  .ytp-endscreen-content {
+    display: none !important;
+  }
+
+  /* STRATEGY 7: GLOBAL ANTI-FLICKERING RULES - ALTERNATIVE APPROACH */
+  /* Use a different method that often works better - EXCLUDE YouTube iframes */
+  video:not([src*="youtube.com"]):not([src*="youtu.be"]),
+  .video-container:not(.youtube-player-container),
+  div[id^="yt_"]:not(.youtube-player-container),
+  [class*="video"]:not(.youtube-player-container),
+  [class*="player"]:not(.youtube-player-container) {
+    /* No transitions */
+    transition: none !important;
+    -webkit-transition: none !important;
+    -moz-transition: none !important;
+    -ms-transition: none !important;
+    -o-transition: none !important;
+    
+    /* No animations */
+    animation: none !important;
+    -webkit-animation: none !important;
+    -moz-animation: none !important;
+    -ms-animation: none !important;
+    -o-animation: none !important;
+    
+    /* Alternative transform method */
+    transform: translate3d(0, 0, 0.1px) !important;
+    -webkit-transform: translate3d(0, 0, 0.1px) !important;
+    
+    /* No backface issues */
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+
+  /* YouTube-specific anti-flickering - LIGHTWEIGHT */
+  .youtube-player-container iframe[src*="youtube.com"],
+  .youtube-player-container iframe[src*="youtu.be"] {
+    /* Minimal anti-flickering for YouTube */
+    transform: translateZ(0) !important;
+    -webkit-transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    
+    /* No aggressive transforms that cause flickering */
+    transition: none !important;
+    -webkit-transition: none !important;
+  }
+
+  /* Additional YouTube player stability */
+  .youtube-player-container {
+    /* Ensure stable rendering */
+    transform: translateZ(0) !important;
+    -webkit-transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    
+    /* Prevent any layout shifts */
+    contain: layout style !important;
+    
+    /* Ensure smooth rendering */
+    will-change: auto !important;
+    
+    /* No transitions that could cause flickering */
+    transition: none !important;
+    -webkit-transition: none !important;
+  }
+
+  /* Ensure YouTube iframe is stable */
+  .youtube-player-container iframe {
+    /* Force hardware acceleration */
+    transform: translateZ(0) !important;
+    -webkit-transform: translateZ(0) !important;
+    
+    /* Prevent any flickering */
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    
+    /* No transitions */
+    transition: none !important;
+    -webkit-transition: none !important;
+    
+    /* Ensure proper rendering */
+    contain: layout style !important;
+  }
+
+  /* STRATEGY 8: FORCE REPAINT STABILIZATION */
+  /* This often helps with flickering issues */
+  .video-stable {
+    /* Force a repaint to stabilize */
+    animation: force-repaint 0.001s ease-out;
+    -webkit-animation: force-repaint 0.001s ease-out;
+  }
+
+  @keyframes force-repaint {
+    0% { opacity: 0.999; }
+    100% { opacity: 1; }
+  }
+
+  /* STRATEGY 9: ALTERNATIVE RENDERING CONTEXT */
+  /* Create a completely isolated rendering context */
+  .video-isolated {
+    /* Force a new stacking context */
+    position: relative;
+    z-index: 1;
+    
+    /* Force stable layout */
+    display: block;
+    width: 100%;
+    height: 100%;
+    
+    /* Prevent any external influences */
+    isolation: isolate;
+    
+    /* Force hardware acceleration without conflicts */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    
+    /* Prevent any unwanted effects */
+    filter: none;
+    -webkit-filter: none;
+    
+    /* Disable all animations and transitions */
+    animation: none;
+    -webkit-animation: none;
+    transition: none;
+    -webkit-transition: none;
+    
+    /* Force stable rendering */
+    contain: layout style paint;
+    
+    /* Prevent any transform conflicts */
+    transform-style: flat;
+    -webkit-transform-style: flat;
+    
+    /* Prevent any backface issues */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    
+    /* Force stable overflow */
+    overflow: hidden;
+    
+    /* Prevent any pointer event issues */
+    pointer-events: auto;
+    
+    /* Prevent any font rendering issues */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    
+    /* Prevent any user selection issues */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Enhanced gradient backgrounds with 3D effects */
+  .gradient-bg-subtle {
+    background: linear-gradient(135deg, 
+      hsl(var(--background)) 0%, 
+      hsl(217 91% 98%) 25%,
+      hsl(var(--background)) 50%,
+      hsl(213 27% 97%) 75%,
+      hsl(var(--background)) 100%
+    );
+  }
+  
+  .gradient-bg-primary {
+    background: linear-gradient(135deg, 
+      hsl(217 91% 60%) 0%, 
+      hsl(217 91% 65%) 25%,
+      hsl(217 91% 70%) 50%,
+      hsl(217 91% 65%) 75%,
+      hsl(217 91% 60%) 100%
+    );
+    position: relative;
+  }
+  
+  .gradient-bg-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    animation: shimmer 3s infinite;
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, 
+      hsl(217 91% 60%) 0%, 
+      hsl(217 91% 45%) 25%,
+      hsl(217 91% 70%) 50%,
+      hsl(217 91% 50%) 75%,
+      hsl(217 91% 60%) 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 4s ease-in-out infinite;
+  }
+  
+  .card-gradient {
+    background: linear-gradient(135deg, 
+      hsl(var(--card)) 0%, 
+      hsl(217 91% 99%) 25%,
+      hsl(var(--card)) 50%,
+      hsl(217 91% 98%) 75%,
+      hsl(var(--card)) 100%
+    );
+    position: relative;
+  }
+  
+  .card-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* Allow clicks to pass through */
+    z-index: 0;
+  }
+  
+  .card-gradient:hover::before {
+    opacity: 1;
+  }
+  
+  .hero-gradient {
+    background: linear-gradient(135deg, 
+      hsl(217 91% 98%) 0%, 
+      hsl(var(--background)) 25%,
+      hsl(213 27% 98%) 50%,
+      hsl(var(--background)) 75%,
+      hsl(217 91% 97%) 100%
+    );
+    position: relative;
+  }
+
+  /* 3D Transform Effects */
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+
+  .rotate-x-12 {
+    transform: rotateX(12deg);
+  }
+
+  /* Enhanced Animations */
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    }
+    50% { 
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Mobile Responsive Improvements */
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+/* Lesson Completion Overlay Styles */
+.lesson-completion-overlay {
+  animation: fadeIn 0.5s ease-in-out;
+  backdrop-filter: blur(2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lesson-completion-content {
+  animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lesson-completion-overlay .check-circle {
+  animation: checkmark 0.8s ease-out 0.4s both;
+}
+
+@keyframes checkmark {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

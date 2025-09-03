@@ -1,0 +1,43 @@
+{
+  "development": {
+    "username": "postgres",
+    "password": "4033",
+    "database": "joinnexora",
+    "host": "127.0.0.1",
+    "dialect": "postgres",
+    "logging": console.log,
+    "pool": {
+      "max": 5,
+      "min": 0,
+      "acquire": 30000,
+      "idle": 10000
+    },
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
+  },
+  "production": {
+    "username": "neondb_owner",
+    "password": "npg_DYTVx3vPWm0p",
+    "database": "neondb",
+    "host": "ep-broad-king-a1jqr0k1-pooler.ap-southeast-1.aws.neon.tech",
+    "port": 5432,
+    "dialect": "postgres",
+    "logging": false,
+    "pool": {
+      "max": 10,
+      "min": 0,
+      "acquire": 30000,
+      "idle": 10000
+    },
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
+  }
+} 

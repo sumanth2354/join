@@ -1,0 +1,84 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Hide YouTube UI elements */
+.youtube-container iframe {
+  pointer-events: auto;
+}
+
+/* Hide YouTube branding and UI elements using CSS - ONLY hide specific problematic elements */
+.youtube-container .ytp-share-button,
+.youtube-container .ytp-watch-later-button,
+.youtube-container .ytp-youtube-button,
+.youtube-container .ytp-watermark,
+.youtube-container .ytp-endscreen-content,
+.youtube-container .ytp-ce-element,
+.youtube-container .ytp-cards-teaser,
+.youtube-container .ytp-cards-button,
+.youtube-container .iv-click-target,
+.youtube-container .ytp-suggested-action,
+.youtube-container .ytp-end-cap-content {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Hide more videos overlay */
+.youtube-container .ytp-endscreen-content,
+.youtube-container .ytp-ce-covering-overlay,
+.youtube-container .ytp-ce-element-show,
+.youtube-container .ytp-ce-video,
+.youtube-container .ytp-ce-playlist {
+  display: none !important;
+}
+
+/* Force hide YouTube logo and branding - but keep essential controls */
+.youtube-container .ytp-title-channel,
+.youtube-container .ytp-title-link {
+  display: none !important;
+}
+
+/* Hide the "Watch on YouTube" link */
+.youtube-container a[href*="youtube.com"] {
+  display: none !important;
+}

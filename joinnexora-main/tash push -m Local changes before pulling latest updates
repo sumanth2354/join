@@ -1,0 +1,44 @@
+[33mff1a6f7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Payments section
+[33mfc75ac8[m Backup
+[33mda0271d[m Fix admin dashboard API to return all course fields - Explicitly select all required course fields in admin dashboard API to ensure thumbnail, category, level, etc. are returned
+[33m8f6aa01[m Add comprehensive debugging to track course update data flow - Add debug logging to admin dashboard API and course update route to identify why course fields are not being saved/retrieved properly
+[33m945bf40[m Fix backend course update route and add debugging - Fix Sequelize update syntax, add debug logging to track data flow between frontend and backend
+[33m39abc1f[m Add comprehensive course editing functionality to admin dashboard - EditCourseDialog for full editing, QuickEditDialog for price/status, enhanced course table with category/price columns, refresh functionality
+[33mbb7ace0[m Reduce bottom overlay height to 3%
+[33m3eb7330[m Reduce bottom overlay height to 3% in fullscreen mode to show video progress bar
+[33m784c8b0[m Show black overlays by default in normal mode to protect from YouTube controls
+[33m0d5a5ba[m Auto-hide black overlays in fullscreen mode, show only on hover
+[33mf22dfe6[m Make black overlays only visible on hover over video controls
+[33mf6b2dac[m share-1
+[33m2df28d5[m Reduce bottom black overlay height in fullscreen mode to show video
+[33m95aa8f0[m Reduce bottom black overlay height in fullscreen mode to show video controls
+[33mc2e2fef[m Fix fullscreen button visibility: position away from black overlays with white b
+[33m77c6b94[m Fix fullscreen button visibility: position away from black overlays with white background
+[33m8bdfc9f[m Move fullscreen button to YouTube player area only, positioned in bottom-left
+[33mdad2c45[m Move fullscreen button next to duration time display for better visibility
+[33mdbd5c5a[m Add fullscreen functionality with maximize button for video player
+[33m8d2e44f[m Increase-5
+[33md88a743[m Increase-4
+[33m7f39d6e[m Increase-3
+[33m893ccb1[m Increase-2
+[33mad819a1[m Increase-1
+[33m6131fda[m Increase black overlay height to 12% to completely hide YouTube controls
+[33m616b83b[m Fix1
+[33m5bf7f3a[m Fix bottom controls: make black overlay always visible for CC, Settings, YouTube
+[33m0660d7e[m Add black overlay layers to hide YouTube controls from user view
+[33mc4ee6e3[m Fix build error: remove duplicate export statement in LessonPlayerPage
+[33m47f6d96[m Remove end screen block symbols and disable YouTube suggestions with CSS only
+[33me61f478[m Block Youtube-1
+[33mb0a5372[m Block YouTube end screen suggestions with overlay and disable end screen parameters
+[33m59bd93b[m Add separate title-block and share-block to cover YouTube title and share button
+[33m5ec8f6e[m Remove YouTube title and share button overlays from video player
+[33mf36fec7[m Fix blocks-3
+[33mebd2784[m Fix blocks-2
+[33md38b289[m Fix blocks-1
+[33m38621cd[m Fix blocks
+[33m85310b2[m Fix block
+[33m9b3cc87[m Fix block symbols: Only show when hovering over bottom-right controls area using JavaScript triggers
+[33mb5e1f55[m Comprehensive fix: Hide ALL YouTube controls with multiple selectors (CC, Settings, YouTube)
+[33m9efef12[m Remove YouTube controls (CC, Settings, YouTube) completely to solve block symbol issues
+[33mfe18a11[m Fix block symbols: only show when hovering over video controls, not scroll bar or top area
+[33m2ff0f59[m Fix video player block symbols: only show on hover instead of always visible

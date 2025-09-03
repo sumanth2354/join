@@ -1,0 +1,82 @@
+service: joinnexora-backend
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-southeast-1
+  apiGateway:
+    shouldStartNameWithService: true
+    minimumCompressionSize: 1024
+    binaryMediaTypes:
+      - '*/*'
+  environment:
+    NODE_ENV: production
+    FRONTEND_URL: https://joinnexora.com
+    DB_HOST: ep-broad-king-a1jqr0k1-pooler.ap-southeast-1.aws.neon.tech
+    DB_USERNAME: neondb_owner
+    DB_PASSWORD: npg_DYTVx3vPWm0p
+
+    
+    DB_NAME: neondb
+    DB_PORT: 5432
+    JWT_SECRET: fe58tbg4t5644R%^&&5
+    S3_BUCKET_NAME: joinnexora-certificates
+
+    RAZORPAY_KEY_ID: rzp_live_R7cOKlvNdHkvTa
+    RAZORPAY_KEY_SECRET: snBKxr5e8KoVayDIXhfOn3Y0
+    GMAIL_USER: joinnexoralmsportal@gmail.com
+    GMAIL_APP_PASSWORD: jtma teff qntn xvix
+    GOOGLE_CLIENT_ID: 677339272185-s4dh6klrs0gc58hp1cbrigjfn2p9tmcb.apps.googleusercontent.com
+    GOOGLE_CLIENT_SECRET: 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
+    SESSION_SECRET: your-super-secret-session-key-here-make-it-long-and-random
+
+package:
+  patterns:
+    - '!node_modules/**'
+    - '!src/**'
+    - '!public/**'
+    - '!*.md'
+    - '!*.json'
+    - '!vite.config.ts'
+    - '!tailwind.config.ts'
+    - '!postcss.config.js'
+    - '!eslint.config.js'
+    - '!tsconfig*.json'
+    - '!components.json'
+    - '!scripts/**'
+    - '!backend/certificates/**'
+    - '!backend/uploads/**'
+    - '!backend/assets/**'
+    - '!backend/database/migrations/**'
+    - '!backend/.env*'
+    - '!backend/package-lock.json'
+    - '!backend/node_modules/**'
+    - 'handler-neon-final.js'
+    - 'serverless.yml'
+    - 'node_modules/dotenv/**'
+    - 'node_modules/pg/**'
+    - 'node_modules/pg-types/**'
+    - 'node_modules/pg-connection-string/**'
+    - 'node_modules/pg-int8/**'
+    - 'node_modules/xtend/**'
+    - 'node_modules/pg-protocol/**'
+    - 'node_modules/pg-pool/**'
+    - 'node_modules/uuid/**'
+    - 'node_modules/nodemailer/**'
+    - 'node_modules/aws-sdk/**'
+
+
+functions:
+  api:
+    handler: handler-neon-final.handler
+    events:
+      - http:
+          path: /
+          method: ANY
+          cors: true
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+    timeout: 60
+    memorySize: 1024 

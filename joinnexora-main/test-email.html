@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Test Certificate Email System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #0a1d4e;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .info {
+      background: #e8f4fd;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2196F3;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 10px 0;
+      display: none;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 10px 0;
+      display: none;
+    }
+    button {
+      background: #0a1d4e;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #1a2d5e;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 Certificate Email System Test</h1>
+    
+    <div class="info">
+      <h3>How it works:</h3>
+      <ol>
+        <li>When a student completes a course and clicks "Request Certificate"</li>
+        <li>The system sends an email to <strong>joinnexoralmsportal@gmail.com</strong></li>
+        <li>The email contains all student and course details</li>
+        <li>Admin can create a beautiful certificate using Canva</li>
+        <li>Admin manually sends the certificate to the student</li>
+      </ol>
+    </div>
+    
+    <div class="success" id="successMessage">
+      ✅ Certificate request sent successfully! Check admin email.
+    </div>
+    
+    <div class="error" id="errorMessage">
+      ❌ Failed to send certificate request.
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+      <button onclick="testCertificateRequest()" id="testButton">
+        🧪 Test Certificate Request Email
+      </button>
+      <button onclick="clearMessages()">
+        🗑️ Clear Messages
+      </button>
+    </div>
+    
+    <div class="info">
+      <h3>Test Details:</h3>
+      <p><strong>Student:</strong> Revanth Banisetti</p>
+      <p><strong>Course:</strong> UX Design</p>
+      <p><strong>Admin Email:</strong> joinnexoralmsportal@gmail.com</p>
+      <p><strong>Backend URL:</strong> https://kh86hou5u8.execute-api.ap-southeast-1.amazonaws.com/dev/</p>
+    </div>
+  </div>
+
+  <script>
+    async function testCertificateRequest() {
+      const button = document.getElementById('testButton');
+      const successDiv = document.getElementById('successMessage');
+      const errorDiv = document.getElementById('errorMessage');
+      
+      // Clear previous messages
+      successDiv.style.display = 'none';
+      errorDiv.style.display = 'none';
+      
+      // Disable button
+      button.disabled = true;
+      button.textContent = '🔄 Sending...';
+      
+      try {
+        const response = await fetch('https://kh86hou5u8.execute-api.ap-southeast-1.amazonaws.com/dev/api/certificates/request', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer google-jwt-token-c68eefe1-fa29-4ede-9f8c-2d1517323543'
+          },
+          body: JSON.stringify({
+            courseId: '5e32f066-af97-47ae-b360-248cadf515e7'
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+          successDiv.textContent = `✅ ${data.message}`;
+          if (data.certificateNumber) {
+            successDiv.textContent += ` (ID: ${data.certificateNumber})`;
+          }
+          successDiv.style.display = 'block';
+        } else {
+          errorDiv.textContent = `❌ ${data.message || 'Unknown error'}`;
+          errorDiv.style.display = 'block';
+        }
+      } catch (error) {
+        errorDiv.textContent = `❌ Network error: ${error.message}`;
+        errorDiv.style.display = 'block';
+      } finally {
+        // Re-enable button
+        button.disabled = false;
+        button.textContent = '🧪 Test Certificate Request Email';
+      }
+    }
+    
+    function clearMessages() {
+      document.getElementById('successMessage').style.display = 'none';
+      document.getElementById('errorMessage').style.display = 'none';
+    }
+  </script>
+</body>
+</html> 
